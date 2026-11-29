@@ -22,7 +22,7 @@ Godot Engine: https://godotengine.org
 
 Official Godot documentation on importing projects:
 
-https://docs.godotengine.org/en/stable/tutorials/editor/project\_manager.html#opening-and-importing-projects
+https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html#opening-and-importing-projects
 
 ## Assets
 
@@ -43,7 +43,7 @@ https://docs.godotengine.org/en/stable/tutorials/editor/project\_manager.html#op
 
 
 **UI Theme:**
-[UI Kit Sampler: 56 Free Pixel UI Themes](https://csaf.itch.io/ui-kit-sampler-12-free-pixel-ui-themes) by CSAF (License: Custom Free / Royalty-Free, no attribution required).
+[UI Kit Sampler: 56 Free Pixel UI Themes](https://csaf.itch.io/ui-kit-sampler-12-free-pixel-ui-themes) by **CSAF** (License: Custom Free / Royalty-Free, no attribution required).
 
 
 **UI Icons:**
@@ -51,4 +51,12 @@ https://docs.godotengine.org/en/stable/tutorials/editor/project\_manager.html#op
 
 
 **Font:**
-[m5x7](https://managore.itch.io/m5x7) by Daniel Linssen (License: CC0)
+[m5x7](https://managore.itch.io/m5x7) by **Daniel Linssen** (License: CC0)
+
+
+**Music:**
+[[Music Assets] FREE Chiptune Music Loops](https://tallbeard.itch.io/three-red-hearts-prepare-to-dev) by **Tallbeard Studios** (License: CC0).
+
+
+**SFX:**
+[Boolean SFX COMPLETE BUNDLE (977 sounds): [COMPLETELY FREE]](https://booleanbeats.itch.io/boolean-sfx-complete-bundle-977-sounds-2499) by **BooleanBeats** (License: Custom Free / Royalty-Free, no attribution required).
