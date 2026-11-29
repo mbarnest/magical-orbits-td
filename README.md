@@ -60,3 +60,8 @@ https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html#ope
 
 **SFX:**
 [Boolean SFX COMPLETE BUNDLE (977 sounds): [COMPLETELY FREE]](https://booleanbeats.itch.io/boolean-sfx-complete-bundle-977-sounds-2499) by **BooleanBeats** (License: Custom Free / Royalty-Free, no attribution required).
+
+
+## License
+
+This work is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported License](https://creativecommons.org/licenses/by-nc-nd/3.0/).
