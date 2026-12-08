@@ -36,9 +36,10 @@ func start_waves() -> void:
 		#if i < waves.size() - 1:
 			#await wait(waves[i].delay_after_wave)
 			
-	while get_tree().get_node_count_in_group("enemies") > 0:
-		await wait(0.2)
-		
+		while get_tree().get_node_count_in_group("enemies") > 0:
+			await wait(0.2)
+	
+	await wait(2.0)
 	GameManager.game_over()
 
 

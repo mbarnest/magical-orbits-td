@@ -40,6 +40,7 @@ func _physics_process(_delta):
 
 
 func take_damage(amount: float) -> void:
+	health_bar.show()
 	health -= amount
 	health_bar.value = health
 	

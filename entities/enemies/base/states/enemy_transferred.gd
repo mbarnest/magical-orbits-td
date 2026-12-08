@@ -7,11 +7,13 @@ func enter(msg := {}) -> void:
 	enemy.velocity = msg.velocity
 	
 	enemy.state_label.text = enemy.state_machine.current_state.name
-
 	
 	enemy.animated_sprite.self_modulate = Color.GREEN
 	
 	SignalManager.hud_update.emit()
+	
+	if GameManager.show_debug:
+		print("Enemy " + enemy.name + " transferred. Enemy velocity = " + str(enemy.velocity))
 
 	# enemy.collision_layer = 0
 	# enemy.collision_mask = 0
@@ -45,4 +47,4 @@ func physics_update(delta: float) -> void:
 	var passed_periapsis: bool = enemy.velocity.dot(direction) < 0
 	
 	if tower_distance <= target_tower.orbit_radius and passed_periapsis:
-		enemy.state_machine.transition_to("Orbit", {"tower": target_tower})
+		enemy.state_machine.transition_to("Orbit", {"tower": target_tower, "mana": 0 })

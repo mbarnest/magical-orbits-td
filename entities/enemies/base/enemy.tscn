@@ -25,6 +25,7 @@ bg_color = Color(0.78431374, 0.19607843, 0.19607843, 1)
 [node name="Enemy" type="Area2D" unique_id=1016837423 groups=["enemies"]]
 collision_layer = 2
 collision_mask = 0
+monitoring = false
 script = ExtResource("1_yc03e")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=871046538]
@@ -68,6 +69,7 @@ text = "State"
 horizontal_alignment = 1
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=449927551]
+visible = false
 offset_left = -25.0
 offset_top = -25.0
 offset_right = 25.0

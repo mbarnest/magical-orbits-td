@@ -33,22 +33,22 @@ static func create_waves() -> Array[WaveData]:
 		make_wave(0.5, [
 			make_group("leafbug", 30, 0.20),
 			make_group("voidbutterfly", 30, 0.10),
-			make_group("leafbug", 30, 0.20),
+			make_group("leafbug", 100, 0.20),
 		]),
 		make_wave(3.0, [
 			make_group("leafbug", 40, 0.20),
 			make_group("voidbutterfly", 40, 0.10),
-			make_group("leafbug", 40, 0.20),
+			make_group("leafbug", 100, 0.20),
 		]),
 		make_wave(3.0, [
 			make_group("leafbug", 50, 0.20),
 			make_group("voidbutterfly", 50, 0.10),
-			make_group("leafbug", 50, 0.20),
+			make_group("leafbug", 100, 0.20),
 		]),
 		make_wave(3.0, [
 			make_group("leafbug", 60, 0.20),
 			make_group("voidbutterfly", 60, 0.10),
-			make_group("leafbug", 60, 0.20),
+			make_group("leafbug", 100, 0.20),
 		]),
 		
 		
@@ -57,27 +57,27 @@ static func create_waves() -> Array[WaveData]:
 		make_wave(3.0, [
 			make_group("voidbutterfly", 100, 0.10),
 			make_group("firebug", 100, 0.05),
-			make_group("voidbutterfly", 100, 0.05),
+			make_group("voidbutterfly", 200, 0.05),
 		]),
 		make_wave(3.0, [
 			make_group("voidbutterfly", 100, 0.10),
 			make_group("firebug", 100, 0.05),
-			make_group("voidbutterfly", 100, 0.05),
+			make_group("voidbutterfly", 200, 0.05),
 		]),
 		make_wave(3.0, [
 			make_group("voidbutterfly", 100, 0.10),
 			make_group("firebug", 100, 0.05),
-			make_group("voidbutterfly", 100, 0.05),
+			make_group("voidbutterfly", 200, 0.05),
 		]),
 		make_wave(3.0, [
 			make_group("voidbutterfly", 100, 0.10),
 			make_group("firebug", 100, 0.05),
-			make_group("voidbutterfly", 100, 0.05),
+			make_group("voidbutterfly", 200, 0.05),
 		]),
 		make_wave(3.0, [
 			make_group("voidbutterfly", 100, 0.10),
 			make_group("firebug", 100, 0.05),
-			make_group("voidbutterfly", 100, 0.05),
+			make_group("voidbutterfly", 200, 0.05),
 		]),
 		
 		

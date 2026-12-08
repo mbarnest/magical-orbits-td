@@ -12,6 +12,7 @@ const DIRS: Array = [Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i(1, -1)
 
 var influence: Array = []
 var vectors: Array = []
+var dist: Array = []
 
 func _ready() -> void:
 	SignalManager.towers_changed.connect(recalculate)
@@ -31,7 +32,7 @@ func calculate_influence() -> void:
 		set_tower_weight(tower)
 
 func calculate_vectors() -> void:
-	var dist: Array = grid(INF)
+	dist = grid(INF)
 	vectors = grid(Vector2i.ZERO)
 	var open: Array[Vector2i] = []
 	var goal_x: int = AREA.end.x - 1
@@ -122,5 +123,6 @@ func _draw() -> void:
 				if dir != Vector2i.ZERO:
 					var v: Vector2 = Vector2(dir).normalized()
 					var p: Vector2 = ground.map_to_local(Vector2i(x, y))
+					draw_string(ThemeDB.fallback_font, p, "%.1f" % dist[x][y])
 					draw_line(p - v * 12.0, p + v * 16.0, Color.CYAN, 2.0)
 					draw_circle(p + v * 16.0, 3.0, Color.WHITE)

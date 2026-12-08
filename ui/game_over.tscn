@@ -49,8 +49,15 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_xjda6")
 layout_mode = 2
 theme_override_constants/separation = 30
 
+[node name="LblFPS" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1043036667]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="LblGameOver" type="Label" parent="PanelContainer/VBoxContainer" unique_id=461467642]
 layout_mode = 2
+mouse_filter = 0
 theme_override_font_sizes/font_size = 128
 text = "Game Over"
 horizontal_alignment = 1
@@ -68,5 +75,6 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
 text = "Exit"
 
+[connection signal="gui_input" from="PanelContainer/VBoxContainer/LblGameOver" to="." method="_on_lbl_game_over_gui_input"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/BtnTryAgain" to="." method="_on_btn_try_again_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/BtnExit" to="." method="_on_btn_exit_pressed"]

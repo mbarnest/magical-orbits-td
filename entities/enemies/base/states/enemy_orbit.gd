@@ -8,6 +8,7 @@ var target_angular_velocity: float
 
 func enter(msg: Dictionary = {}) -> void:
 	tower = msg.tower
+	var mana: int = msg.mana
 	tower.register_orbiting_enemy(enemy)
 	
 	enemy.state_label.text = enemy.state_machine.current_state.name
@@ -25,7 +26,10 @@ func enter(msg: Dictionary = {}) -> void:
 	target_angular_velocity = min(sqrt((GameManager.G * tower.mass) / pow(tower.orbit_radius, 3)) * spin_direction, GameManager.MAX_ORBIT_VELOCITY)
 	angular_velocity = (enemy.velocity.length() / max(current_radius, 1.0)) * spin_direction
 	
-	GameManager.mana += 1
+	if GameManager.show_debug:
+		print("Enemy %s orbiting | tower_lvl = %d | r = %.2f | w = %.4f | v_tan = %.2f px/s" % [enemy.name, tower.level, current_radius, angular_velocity, get_tangential_velocity().length()])
+		
+	GameManager.mana += mana
 	SignalManager.hud_update.emit()
 
 func exit():

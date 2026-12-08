@@ -38,5 +38,7 @@ func physics_update(delta: float) -> void:
 	var passed_periapsis: bool = enemy.velocity.dot(direction) < 0
 	
 	if tower_distance <= tower.orbit_radius and passed_periapsis:
-		var msg = { "tower": tower }
+		if GameManager.show_debug:
+			print("Enemy %s attracted | tower_lvl = %d | tower_mass = %.1f | r = %.2f | a_g = %.2f" % [enemy.name, tower.level, tower.mass, tower_distance, gravity_acceleration])
+		var msg = { "tower": tower , "mana": enemy.mana }
 		enemy.state_machine.transition_to("Orbit", msg)

@@ -16,14 +16,29 @@ var people_town: int
 var mana: int
 var wave: int
 var wave_total: int
+var min_fps: int
+var frames: int
 
 func start_game() -> void:
 	show_debug = false
-	people_town = 100 
-	mana = 3000
+	min_fps = 99
+	frames = 0
+	
+	if show_debug:
+		mana = 1000000
+		people_town = 100000
+	else:
+		mana = 3000
+		people_town = 100
 	
 	get_tree().paused = false
 
+func _process(_delta) -> void:
+	var fps: int = Engine.get_frames_per_second() as int
+	if frames > 200:
+		min_fps = mini(min_fps, fps)
+	else:
+		frames += 1
 
 func restart_game() -> void:
 	get_tree().reload_current_scene()

@@ -11,6 +11,9 @@ func exit() -> void:
 	pass
 	
 func physics_update(_delta: float) -> void:
+	if tower.orbiting_enemies.is_empty():
+		return
+	
 	target = get_most_advanced_enemy()
 	if not target:
 		return
@@ -31,6 +34,9 @@ func get_most_advanced_enemy() -> Enemy:
 	var max_x: float = -INF
 
 	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy.state_machine.current_state.name != "Move":
+			continue
+		
 		if enemy.global_position.x > max_x:
 			max_x = enemy.global_position.x
 			most_advanced_enemy = enemy as Enemy

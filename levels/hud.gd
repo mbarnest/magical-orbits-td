@@ -11,14 +11,14 @@ extends Control
 @onready var lbl_enemies_captured = $PanelContainer/HBoxContainer/LblEnemiesCaptured
 @onready var lbl_people_town = $PanelContainer/HBoxContainer/LblPeopleTown
 
+var hud_updated: bool = false
 
 func _ready() -> void:
 	btn_buy_tower.toggled.connect(SignalManager.build_mode_active.emit)
-	SignalManager.build_mode_active.connect(btn_buy_tower.set_pressed_no_signal)
-	
-	SignalManager.hud_update.connect(hud_update)
-	
 	btn_buy_tower.tooltip_text = "Cost: " + str(GameManager.TOWER_PRICE)
+	
+	SignalManager.build_mode_active.connect(btn_buy_tower.set_pressed_no_signal)
+	SignalManager.hud_update.connect(hud_update)
 	
 	enemies.child_entered_tree.connect(_on_enemies_changed)
 	enemies.child_exiting_tree.connect(_on_enemies_changed)
@@ -26,6 +26,8 @@ func _ready() -> void:
 	hud_update()
 
 func hud_update() -> void:
+	hud_updated = false
+	
 	if not is_inside_tree():
 		return
 		
@@ -41,8 +43,15 @@ func hud_update() -> void:
 	btn_buy_tower.disabled = GameManager.mana < GameManager.TOWER_PRICE
 
 
+func set_hud_updated() -> void:
+	if not hud_updated:
+		hud_updated = true
+		hud_update.call_deferred()
+
+
 func _on_enemies_changed(_node: Node) -> void:
-	hud_update.call_deferred()
+	set_hud_updated()
+	#hud_update.call_deferred()
 
 
 func _on_btn_pause_pressed():
