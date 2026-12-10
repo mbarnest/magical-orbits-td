@@ -1,4 +1,5 @@
-extends Node2D
+## Level class
+class_name Level extends Node2D
 
 func _ready() -> void:
 	get_tree().paused = true

@@ -1,3 +1,4 @@
+## Heads Up Display
 extends Control
 
 @onready var enemies = $"../Enemies"
@@ -11,7 +12,10 @@ extends Control
 @onready var lbl_enemies_captured = $PanelContainer/HBoxContainer/LblEnemiesCaptured
 @onready var lbl_people_town = $PanelContainer/HBoxContainer/LblPeopleTown
 
+
+## Avoids update the hud more than once in the same frame
 var hud_updated: bool = false
+
 
 func _ready() -> void:
 	btn_buy_tower.toggled.connect(SignalManager.build_mode_active.emit)
@@ -25,6 +29,8 @@ func _ready() -> void:
 
 	hud_update()
 
+
+## Refreshes all labels and updates the buy tower button availability.
 func hud_update() -> void:
 	hud_updated = false
 	
@@ -43,6 +49,7 @@ func hud_update() -> void:
 	btn_buy_tower.disabled = GameManager.mana < GameManager.TOWER_PRICE
 
 
+## Sets the HUD update at the end of the actual frame
 func set_hud_updated() -> void:
 	if not hud_updated:
 		hud_updated = true

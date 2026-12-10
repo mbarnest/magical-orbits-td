@@ -24,26 +24,32 @@ func _ready() -> void:
 	recalculate()
 
 
-## Rebuilds the influence map, recomputes flow vectors, and refreshes debug drawing.
+## Rebuilds the influence map, rebuilds flow vectors, and refreshes debug drawing.
 func recalculate() -> void:
 	calculate_influence()
 	calculate_vectors()
 	queue_redraw()
 
+
+## Calculates influence array
 func calculate_influence() -> void:
 	influence = grid(0.0)
+	# Block top and bottom bastion corners
 	influence[29][1]=INF
 	influence[29][14]=INF
 	for tower: Tower in towers.get_children():
 		block_tower_cells(ground.local_to_map(tower.global_position) + Vector2i.DOWN)
 		set_tower_weight(tower)
 
+
+## Calculate vectors array using Dijkstra's algorithm
 func calculate_vectors() -> void:
 	dist = grid(INF)
 	vectors = grid(Vector2i.ZERO)
 	var open: Array[Vector2i] = []
 	var goal_x: int = AREA.end.x - 1
 
+	# Sets the unblocked cells in town as 0.0
 	for y: int in range(AREA.position.y, AREA.end.y):
 		if not is_inf(influence[goal_x][y]):
 			dist[goal_x][y] = 0.0
@@ -51,12 +57,17 @@ func calculate_vectors() -> void:
 			open.append(Vector2i(goal_x, y))
 
 	while not open.is_empty():
+		# Sorts the array open and takes que cell with the lowest weight
 		open.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return dist[a.x][a.y] < dist[b.x][b.y])
 		var curr: Vector2i = open.pop_front()
+		
+		# Checks all the cells that can be a previous cell in the enemies path
 		for dir: Vector2i in DIRS:
 			var prev: Vector2i = curr - dir
 			if not can_move(prev, curr, dir):
 				continue
+				
+			# Total cost = accumulated distance + step length (1 or sqrt(2)) + tower gravity penalty
 			var cost: float = dist[curr.x][curr.y] + Vector2(dir).length() + influence[curr.x][curr.y]
 			if cost < dist[prev.x][prev.y]:
 				dist[prev.x][prev.y] = cost
@@ -64,11 +75,15 @@ func calculate_vectors() -> void:
 				if not prev in open:
 					open.append(prev)
 
+
+## Sets the 2 cells of a tower as INF
 func block_tower_cells(base_cell: Vector2i) -> void:
 	for cell: Vector2i in [base_cell, base_cell + Vector2i.UP]:
 		if AREA.has_point(cell):
 			influence[cell.x][cell.y] = INF
 
+
+## Sets de influence decay around the tower
 func set_tower_weight(tower: Tower) -> void:
 	var center: Vector2 = tower.orbit_center.global_position
 	var radius: float = tower.get_range_radius()
@@ -79,6 +94,8 @@ func set_tower_weight(tower: Tower) -> void:
 			#if dist_px <= radius:
 				influence[x][y] += i_max / (1.0 + attenuation_k * (dist_px / tile_size))
 
+
+## Tells if a tower can be placed in a cell. Retunrs true when is still a valid path for the enemies
 func can_place(cell: Vector2i) -> bool:
 	var top: Vector2i = cell + Vector2i.UP
 	if cell.x == 0 or is_blocked(cell) or (AREA.has_point(top) and is_blocked(top)):
@@ -89,20 +106,36 @@ func can_place(cell: Vector2i) -> bool:
 	recalculate()
 	return valid
 
+
+## Checks if every cell in column 0 has a valid path to town
 func has_valid_paths() -> bool:
 	for y: int in range(AREA.position.y, AREA.end.y):
 		if vectors[0][y] == Vector2i.ZERO:
 			return false
 	return true
 
-func is_blocked(c: Vector2i) -> bool:
-	return not AREA.has_point(c) or is_inf(influence[c.x][c.y])
 
+## Tells if cell is outside AREA or its influence is INF
+func is_blocked(cell: Vector2i) -> bool:
+	return not AREA.has_point(cell) or is_inf(influence[cell.x][cell.y])
+
+
+## Checks if a path is valid or uses a diagonal trough 2 blocked cells
 func can_move(from: Vector2i, to: Vector2i, dir: Vector2i) -> bool:
 	if is_blocked(from) or is_blocked(to):
 		return false
-	return dir.x * dir.y == 0 or (not is_blocked(from + Vector2i(dir.x, 0)) and not is_blocked(from + Vector2i(0, dir.y)))
+	
+	# If the movement is not diagonal
+	if dir.x * dir.y == 0:
+		return true
+	
+	# Avoids diagonal paths between blocked cells
+	var horizontal_neighbor: Vector2i = from + Vector2i(dir.x, 0)
+	var vertical_neighbor: Vector2i = from + Vector2i(0, dir.y)
+	return not is_blocked(horizontal_neighbor) and not is_blocked(vertical_neighbor)
 
+
+## Fills Area with val
 func grid(val: Variant) -> Array:
 	var g: Array = []
 	for x: int in AREA.end.x:
@@ -112,6 +145,8 @@ func grid(val: Variant) -> Array:
 		g.append(col)
 	return g
 
+
+## Returns a vector from actual position to the next cell center
 func get_direction(pos: Vector2) -> Vector2:
 	var raw_cell: Vector2i = ground.local_to_map(pos)
 	if raw_cell.x >= AREA.end.x:
@@ -122,6 +157,8 @@ func get_direction(pos: Vector2) -> Vector2:
 	var target: Vector2 = ground.map_to_local(c + vectors[c.x][c.y])
 	return (target - pos).normalized()
 
+
+## Draws the debug influence and vector maps
 func _draw() -> void:
 	if  GameManager.show_debug:
 		for x: int in range(AREA.position.x, AREA.end.x):

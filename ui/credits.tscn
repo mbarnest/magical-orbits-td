@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://b1wxgib3i4i5r"]
+
+[ext_resource type="Script" uid="uid://c1qxll3nlxfjj" path="res://ui/credits.gd" id="1_74u3g"]
+[ext_resource type="Theme" uid="uid://c25u1yr2s7vi2" path="res://assets/ui/theme_pixel.tres" id="2_1bagf"]
+[ext_resource type="Texture2D" uid="uid://cdxsxgcbv8r0a" path="res://assets/ui/atlas.png" id="3_icdkc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_foqgb"]
+content_margin_left = 50.0
+content_margin_top = 10.0
+content_margin_right = 50.0
+content_margin_bottom = 30.0
+texture = ExtResource("3_icdkc")
+texture_margin_left = 10.0
+texture_margin_top = 7.0
+texture_margin_right = 11.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(2, 2, 64, 28)
+
+[node name="Credits" type="CanvasLayer" unique_id=163628209]
+process_mode = 3
+script = ExtResource("1_74u3g")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=535720969]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1965396123]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.5
+offset_top = -144.5
+offset_right = 230.5
+offset_bottom = 144.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_1bagf")
+theme_override_styles/panel = SubResource("StyleBoxTexture_foqgb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=344946509]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="LblTitle" type="Label" parent="PanelContainer/VBoxContainer" unique_id=461467642]
+layout_mode = 2
+theme_override_font_sizes/font_size = 128
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LblCredits" type="Label" parent="PanelContainer/VBoxContainer" unique_id=212223292]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Bachelor's Thesis (TFG) - Universitat Oberta de Catalunya (UOC)
+Developed by Miguel Ángel Barnés Torrente
+
+--- Assets ---
+Sprites & Tilesets: Foozle (CC0)
+Walls & Bastions: ArMM198 (CC0)
+UI Theme: CSAF (Royalty-Free)
+UI Icons: Game-icons.net (CC BY 3.0)
+Start Screen Characters: Google Gemini / Nano Banana (Google ToS)
+Font (m5x7): Daniel Linssen (CC0)
+Music: Tallbeard Studios (CC0)
+Sound Effects: BooleanBeats (Royalty-Free)
+
+Built with Godot Engine | Game License: CC BY-NC-ND 3.0"
+
+[node name="BtnBack" type="Button" parent="PanelContainer/VBoxContainer" unique_id=433717242]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Back"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/BtnBack" to="." method="_on_btn_back_pressed"]

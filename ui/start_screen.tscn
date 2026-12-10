@@ -63,10 +63,16 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 96
 text = "Start Game"
 
+[node name="BtnCredits" type="Button" parent="PanelContainer/VBoxContainer" unique_id=516887424]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 80
+text = "Credits"
+
 [node name="BtnExit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=799441270]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 96
+theme_override_font_sizes/font_size = 80
 text = "Exit
 "
 
@@ -87,10 +93,10 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_7pkrh")
 
 [node name="TextEdit" type="TextEdit" parent="." unique_id=354566500]
-offset_left = 924.0
-offset_top = 566.0
-offset_right = 1369.0
-offset_bottom = 696.0
+offset_left = 950.0
+offset_top = 590.0
+offset_right = 1394.9998
+offset_bottom = 720.0
 focus_mode = 0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("6_7pkrh")
@@ -100,10 +106,10 @@ text = "Queen:
  - We need your magic!"
 
 [node name="TextEdit2" type="TextEdit" parent="." unique_id=2132198697]
-offset_left = 551.0
-offset_top = 733.0
-offset_right = 1006.0
-offset_bottom = 863.0
+offset_left = 520.0
+offset_top = 750.0
+offset_right = 975.0004
+offset_bottom = 880.0
 focus_mode = 0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("6_7pkrh")
@@ -113,4 +119,5 @@ text = "Goblin:
  - We will SELL you all you need."
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/BtnStart" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/BtnCredits" to="." method="_on_btn_credits_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/BtnExit" to="." method="_on_btn_exit_pressed"]

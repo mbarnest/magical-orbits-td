@@ -1,4 +1,5 @@
-extends CanvasLayer
+## GameOver overlay that displays Game Over or Congratulations
+class_name GameOver extends CanvasLayer
 
 const MUSIC_GAME_OVER = preload("res://assets/music/Three Red Hearts - Save the City.ogg")
 const MUSIC_CONGRATULATIONS = preload("res://assets/music/Three Red Hearts - Sanctuary.ogg")
@@ -17,10 +18,11 @@ func _ready():
 	
 	AudioManager.play_music(music)
 
+
 func _on_btn_try_again_pressed():
 	GameManager.restart_game()
 	queue_free()
-	
+
 
 func _on_btn_exit_pressed():
 	get_tree().quit()

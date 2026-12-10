@@ -1,4 +1,5 @@
-extends CanvasLayer
+## Pause overlay
+class_name Pause extends CanvasLayer
 
 
 func _on_btn_resume_pressed():
