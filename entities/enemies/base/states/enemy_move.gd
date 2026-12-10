@@ -1,3 +1,4 @@
+## Enemy State when the enemy is moving. Initial enemy state.
 class_name EnemyMove extends EnemyState
 
 func enter(_msg: Dictionary = {}) -> void:
@@ -6,7 +7,7 @@ func enter(_msg: Dictionary = {}) -> void:
 
 	enemy.animated_sprite.play("walk")
 	
-	enemy.set_collision_layer_value(5, true)
+	enemy.set_collision_layer_value(GameManager.Layer.FREE_ENEMIES, true)
 	
 	SignalManager.hud_update.emit()
 
@@ -18,4 +19,4 @@ func physics_update(delta: float) -> void:
 
 func exit():
 	enemy.remove_from_group("enemies")
-	enemy.set_collision_layer_value(5, false)
+	enemy.set_collision_layer_value(GameManager.Layer.FREE_ENEMIES, false)

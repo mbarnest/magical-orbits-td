@@ -35,6 +35,12 @@ towers=""
 flow_field=""
 enemies=""
 
+[layer_names]
+
+2d_physics/layer_1="towers"
+2d_physics/layer_2="free_enemies"
+2d_physics/layer_3="launched_enemies"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

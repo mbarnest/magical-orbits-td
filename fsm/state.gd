@@ -1,13 +1,14 @@
+## Base interface for all finite state machine states
 class_name State extends Node
 
-# Called when entering the state
+## Actions to execute when entering the state
 func enter(_msg: Dictionary = {}) -> void:
 	pass
 
-# Called when exiting the state
+## Actions to execute when exiting the state
 func exit() -> void:
 	pass
 
-# Called during the physics processing loop
+## Actions to execute every physics frame
 func physics_update(_delta: float) -> void:
 	pass

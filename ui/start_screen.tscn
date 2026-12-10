@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://0xb51vc0qcvn" path="res://ui/start_screen.gd" id="1_s6cxg"]
 [ext_resource type="Theme" uid="uid://c25u1yr2s7vi2" path="res://assets/ui/theme_pixel.tres" id="2_50anp"]
 [ext_resource type="Texture2D" uid="uid://cdxsxgcbv8r0a" path="res://assets/ui/atlas.png" id="3_nledq"]
+[ext_resource type="Texture2D" uid="uid://d0a3q3v3nvqfn" path="res://assets/ui/queen.png" id="4_a8ycg"]
+[ext_resource type="Texture2D" uid="uid://bbublsuceatm3" path="res://assets/ui/goblin.png" id="5_7pkrh"]
+[ext_resource type="FontFile" uid="uid://bb48ftef88sl1" path="res://assets/ui/m5x7.ttf" id="6_7pkrh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_igmpp"]
 content_margin_left = 50.0
@@ -19,6 +22,8 @@ region_rect = Rect2(2, 2, 64, 28)
 [node name="StartScreen" type="CanvasLayer" unique_id=708747517]
 process_mode = 3
 script = ExtResource("1_s6cxg")
+metadata/_edit_horizontal_guides_ = [950.0]
+metadata/_edit_vertical_guides_ = [550.0, 1370.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1621734405]
 anchors_preset = 15
@@ -34,10 +39,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -82.5
-offset_top = -24.5
-offset_right = 82.5
-offset_bottom = 24.5
+offset_left = -410.0
+offset_top = -390.0
+offset_right = 410.0
+offset_bottom = -23.999878
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_50anp")
@@ -64,6 +69,48 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 96
 text = "Exit
 "
+
+[node name="TrQueen" type="TextureRect" parent="." unique_id=319475013]
+offset_left = 1407.0001
+offset_top = 183.0
+offset_right = 2102.0
+offset_bottom = 1278.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_a8ycg")
+
+[node name="TrGoblin" type="TextureRect" parent="." unique_id=500946184]
+offset_left = 98.0
+offset_top = 449.0
+offset_right = 855.0
+offset_bottom = 1450.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_7pkrh")
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=354566500]
+offset_left = 924.0
+offset_top = 566.0
+offset_right = 1369.0
+offset_bottom = 696.0
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_7pkrh")
+theme_override_font_sizes/font_size = 40
+text = "Queen:
+ - Our Kingdom is under attack!
+ - We need your magic!"
+
+[node name="TextEdit2" type="TextEdit" parent="." unique_id=2132198697]
+offset_left = 551.0
+offset_top = 733.0
+offset_right = 1006.0
+offset_bottom = 863.0
+focus_mode = 0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_7pkrh")
+theme_override_font_sizes/font_size = 40
+text = "Goblin:
+ - Of course, my Queen...
+ - We will SELL you all you need."
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/BtnStart" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/BtnExit" to="." method="_on_btn_exit_pressed"]

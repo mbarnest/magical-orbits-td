@@ -1,3 +1,4 @@
+## Enemy State when the enemy dies
 class_name EnemyLaunched extends EnemyState
 
 const SFX_LAUNCH: Resource = preload("res://assets/sfx/Retro_8bit_8bitShoot_004.mp3")
@@ -15,8 +16,8 @@ func enter(msg: Dictionary = {}) -> void:
 	
 	enemy.collision_layer = 0
 	enemy.collision_mask = 0
-	enemy.set_collision_layer_value(3, true)
-	enemy.set_collision_mask_value(5, true)
+	enemy.set_collision_layer_value(GameManager.Layer.LAUNCHED_ENEMIES, true)
+	enemy.set_collision_mask_value(GameManager.Layer.FREE_ENEMIES, true)
 	
 	enemy.animated_sprite.self_modulate = Color.FIREBRICK
 	
@@ -26,17 +27,16 @@ func enter(msg: Dictionary = {}) -> void:
 	
 	AudioManager.play_sfx(SFX_LAUNCH)
 
-func exit() -> void:
-	enemy.area_entered.disconnect(_on_area_entered)
-	
-	enemy.monitoring = false
-	
-	enemy.set_collision_layer_value(3, false)
-	enemy.set_collision_mask_value(5, false)
+#func exit() -> void:
+	#enemy.area_entered.disconnect(_on_area_entered)
+	#enemy.monitoring = false
+	#enemy.set_collision_layer_value(GameManager.Layer.LAUNCHED_ENEMIES, false)
+	#enemy.set_collision_mask_value(GameManager.Layer.TARGETABLE_ENEMIES, false)
 
 func physics_update(_delta: float) -> void:
 	enemy.global_position += launch_velocity * _delta
 
+## Makes damage to the enemy hitted and destroys the enemy launched
 func _on_area_entered(enemy_hitted: Enemy) -> void:
 	var damage = 0.5 * enemy.mass * pow(launch_velocity.length(), 2)
 	enemy_hitted.take_damage(damage)

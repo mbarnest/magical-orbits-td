@@ -1,3 +1,4 @@
+## Enemy class
 class_name Enemy extends Area2D
 
 @export var speed: float = 100.0
@@ -22,12 +23,17 @@ func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
 	flow_field = get_tree().get_first_node_in_group("flow_field") as FlowField
-	
+
+
+## Decides the action when an enemy exits the screen.
 func _physics_process(_delta):
 	if screen_size.has_point(global_position):
 		return
 		
 	if state_machine.current_state.name in ["Attracted", "Orbit"]:
+		return
+		
+	if state_machine.current_state.name == "Transferred" and is_instance_valid(state_machine.current_state.target_tower):
 		return
 	
 	if state_machine.current_state.name == "Move":
@@ -38,7 +44,7 @@ func _physics_process(_delta):
 	
 	queue_free()
 
-
+## Decrease health by the specified amount. Transitions to Die state if health is 0.
 func take_damage(amount: float) -> void:
 	health_bar.show()
 	health -= amount

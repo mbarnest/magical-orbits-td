@@ -1,12 +1,17 @@
+## Class FlowField. Creates a FlowFild using Reverse-Dijkstra navigation to help the enemies avoid the towers if posible
 class_name FlowField extends Node2D
 
+## Navigable map grid size in tile coordinates (columns 0..29, rows 1..14)
 const AREA: Rect2i = Rect2i(0, 1, 30, 14)
+
+## Allowed movement directions
 const DIRS: Array = [Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i(1, -1), Vector2i(1, 1)]
 
 @onready var ground: TileMapLayer = $"../Map/Ground"
 @onready var towers: Node2D = $"../Towers"
 @onready var tile_size: float = float(ground.tile_set.tile_size.x)
 
+## Max influence weight and attenuation factor
 @export var i_max: float = 3.5
 @export var attenuation_k: float = 0.5
 
@@ -18,6 +23,8 @@ func _ready() -> void:
 	SignalManager.towers_changed.connect(recalculate)
 	recalculate()
 
+
+## Rebuilds the influence map, recomputes flow vectors, and refreshes debug drawing.
 func recalculate() -> void:
 	calculate_influence()
 	calculate_vectors()

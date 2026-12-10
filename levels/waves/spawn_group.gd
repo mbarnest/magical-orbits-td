@@ -1,3 +1,4 @@
+## Class SpawnGroup. A group of enemies of the same type to spawn in the same wave
 class_name SpawnGroup extends Resource
 
 @export var enemy_scene: PackedScene

@@ -1,3 +1,4 @@
+## Class WaveLoader. Builds the waves of enemies in the level
 class_name WaveLoader
 
 const SCENES: Dictionary = {
@@ -12,6 +13,7 @@ const SCENES: Dictionary = {
 }
 
 
+## Creates a SpawnGroup of enemies
 static func make_group(enemy_key: String, count: int, interval: float) -> SpawnGroup:
 	var group: SpawnGroup = SpawnGroup.new()
 	group.enemy_scene = SCENES[enemy_key]
@@ -20,6 +22,7 @@ static func make_group(enemy_key: String, count: int, interval: float) -> SpawnG
 	return group
 
 
+## Creates a WaveData of SpawnGroups
 static func make_wave(delay: float, groups: Array[SpawnGroup]) -> WaveData:
 	var wave: WaveData = WaveData.new()
 	wave.initial_delay = delay
@@ -27,6 +30,7 @@ static func make_wave(delay: float, groups: Array[SpawnGroup]) -> WaveData:
 	return wave
 
 
+## Creates all the waves in the level
 static func create_waves() -> Array[WaveData]:
 	return [
 		# Wave 1

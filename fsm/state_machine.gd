@@ -1,11 +1,13 @@
+## Generic finite state machine that delegates physics updates and manages transitions between states
 class_name StateMachine extends Node
 
-# Initial state set from the Inspector
+## Initial state set from the Inspector
 @export var initial_state: State
 
 var current_state: State
 
 func _ready() -> void:
+	# Wait for the owner. In this way, the owner @onready properties are ready before entering the initial state
 	await owner.ready
 
 	# Enter the initial state assigned in the Inspector
@@ -15,7 +17,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	current_state.physics_update(delta)
 
-# Switch from current_state to target_state
+## Exits the current state and transitions to the target state sending a message
 func transition_to(target_state_name: String, msg: Dictionary = {}) -> void:
 	current_state.exit()
 	

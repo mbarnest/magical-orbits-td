@@ -1,3 +1,4 @@
+## Tower class
 class_name Tower extends Node2D
 
 const SFX_COINS: Resource = preload("res://assets/sfx/Pickups_Items_TreasureChest_002.mp3")
@@ -14,6 +15,7 @@ var level: int = 1
 var mass: float
 var max_attract_mass: float
 var orbiting_enemies: Array[Enemy]
+# Counter to avoid demolish a tower by accident
 var demolish_tower: int = 1
 
 @onready var state_machine: StateMachine = $StateMachine
@@ -52,6 +54,7 @@ func upgrade() -> void:
 	AudioManager.play_sfx(SFX_COINS)
 
 
+## Synchronizes physics stats, detection collider, range sprite scale, and animations to the current level
 func apply_level_stats() -> void:
 	var stats: Dictionary = LEVELS[level]
 	mass = stats.mass
@@ -60,8 +63,8 @@ func apply_level_stats() -> void:
 	orbit_radius = stats.radius - ORBIT_MARGIN
 	range_shape.shape.radius = stats.radius
 
-	var tex_radius: float = range_color.texture.get_width() * 0.5
-	range_color.scale = Vector2.ONE * (stats.radius / tex_radius)
+	var range_color_radius: float = range_color.texture.get_width() / 2.0
+	range_color.scale = Vector2.ONE * (stats.radius / range_color_radius)
 
 	base_sprite.frame = level - 1
 	gem_sprite.play("idle_lvl%d" % level)
