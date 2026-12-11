@@ -3,6 +3,7 @@ class_name TowerDemolishing extends TowerState
 
 const SFX_DEMOLISHING = preload("res://assets/sfx/Retro_8bit_8bitShoot_003.mp3")
 
+
 func enter(_msg: Dictionary = {}) -> void:
 	tower.state_label.text = "Demolishing"
 	GameManager.mana += GameManager.TOWER_PRICE
@@ -18,7 +19,7 @@ func enter(_msg: Dictionary = {}) -> void:
 	tween_range.tween_property(tower.tower_range, "scale", Vector2.ZERO, 0.3)
 	await tween_range.finished
 
-	# Iterate over a copy because unregistering orbiting_enemies in place changes array references inside the for
+	# Iterate over a copy because unregistering orbiting_enemies in place changes array references inside the loop
 	for enemy in tower.orbiting_enemies.duplicate():
 		tower.unregister_orbiting_enemy(enemy)
 		enemy.state_machine.transition_to("Die")

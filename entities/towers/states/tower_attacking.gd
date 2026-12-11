@@ -2,14 +2,12 @@
 class_name TowerAttacking extends TowerState
 
 @export_range(0.1, 30.0) var launch_window_angle: float = 15.0
-#var target: Enemy
+
 
 func enter(_msg := {}) -> void:
 	tower.state_label.text = "Attacking"
 	tower.set_range_color(Color(1.0, 0.0, 0.149, 0.353))
 	
-#func exit() -> void:
-	#pass
 	
 func physics_update(_delta: float) -> void:
 	if tower.orbiting_enemies.is_empty():
@@ -23,7 +21,7 @@ func physics_update(_delta: float) -> void:
 		var enemy_velocity: Vector2 = enemy.state_machine.current_state.get_tangential_velocity()
 		var speed: float = enemy_velocity.length()
 
-		# Linear shoot prediction based on projectile flight time
+		# Linear shot prediction based on projectile flight time
 		var time_to_target: float = enemy.global_position.distance_to(target.global_position) / speed
 		var target_future_position: Vector2 = (target.global_position + target.velocity * time_to_target) - enemy.global_position
 

@@ -15,7 +15,8 @@ var level: int = 1
 var mass: float
 var max_attract_mass: float
 var orbiting_enemies: Array[Enemy]
-# Counter to avoid demolish a tower by accident
+
+# Counter to avoid demolishing a tower by accident
 var demolish_tower: int = 1
 
 @onready var state_machine: StateMachine = $StateMachine
@@ -103,13 +104,13 @@ func toggle_menu() -> void:
 func select_state(state_name: String, msg: Dictionary = {}) -> void:
 	state_machine.transition_to(state_name, msg)
 	state_menu.hide()
-	#toggle_menu()
 
 
 func get_upgrade_cost() -> int:
 	if level < LEVELS.size():
 		return LEVELS[level + 1].upgrade_cost
 	return 0
+
 
 func _on_transfer_mode_changed(is_active: bool, origin: Tower) -> void:
 	if origin.global_position.distance_to(global_position) > origin.get_range_radius():
@@ -166,6 +167,7 @@ func _on_btn_demolish_pressed():
 
 func _on_tree_exited():
 	SignalManager.towers_changed.emit()
+
 
 func _update_upgrade_button() -> void:
 	btn_upgrade.disabled = GameManager.mana < get_upgrade_cost()

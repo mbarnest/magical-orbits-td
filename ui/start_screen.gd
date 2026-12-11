@@ -1,4 +1,4 @@
-## StartScreen overlay. Let's the player starts or exits the game 
+## StartScreen overlay. Lets the player starts or exits the game 
 class_name StartScreen extends CanvasLayer
 
 const MUSIC = preload("res://assets/music/Three Red Hearts - Three Red Hearts.ogg")

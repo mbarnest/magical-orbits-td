@@ -44,7 +44,7 @@ func _physics_process(_delta):
 	
 	queue_free()
 
-## Decrease health by the specified amount. Transitions to Die state if health is 0.
+## Decreases health by the specified amount. Transitions to Die state if health is 0.
 func take_damage(amount: float) -> void:
 	health_bar.show()
 	health -= amount

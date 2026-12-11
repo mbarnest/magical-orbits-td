@@ -18,7 +18,6 @@ const G: float = 10000.0
 const TOWER_MIN_DISTANCE: float = 80.0
 const TOWER_PRICE: int = 1000
 const MAX_TRANSFER_SPEED:float = 1500.0
-#const MAX_ORBIT_VELOCITY: float = 15.0
 
 var show_debug: bool
 var people_town: int
@@ -29,7 +28,7 @@ var min_fps: int
 var frames: int
 
 
-## Reset variables and unpauses the scene tree.
+## Resets variables and unpauses the scene tree.
 func start_game() -> void:
 	show_debug = false
 	min_fps = 99
@@ -59,14 +58,14 @@ func restart_game() -> void:
 	get_tree().reload_current_scene()
 
 
-## Show the Game Over / Congratulations screen
+## Shows the Game Over / Congratulations screen
 func game_over() -> void:
 	get_tree().paused = true
 	var screen_game_over_instance: Node = SCENE_GAME_OVER.instantiate()
 	add_child(screen_game_over_instance)
 
 
-## Show de pause screen
+## Shows the pause screen
 func pause() -> void:
 	get_tree().paused = true
 	var screen_game_over_instance: Node = SCENE_PAUSE.instantiate()

@@ -36,11 +36,8 @@ func physics_update(_delta: float) -> void:
 	for enemy in tower.orbiting_enemies:
 		if target_tower.max_attract_mass < target_tower.load_bar.value + enemy.mass:
 			continue
-
-		#var to_target: Vector2 = target_tower.orbit_center.global_position - enemy.global_position
-		#var to_target: Vector2 = target_tower.orbit_center.global_position - enemy.global_position + enemy.global_position.direction_to(target_tower.orbit_center.global_position).orthogonal() * GameManager.TOWER_MIN_DISTANCE
 		
-		# The enemy is launched to one side of the target tower, not the center. The movement y softer this way.
+		# The enemy is launched to one side of the target tower, not the center. The movement is softer this way.
 		var enemy_velocity: Vector2 = enemy.state_machine.current_state.get_tangential_velocity()
 		var to_center: Vector2 = target_tower.orbit_center.global_position - enemy.global_position
 		var lateral_offset: Vector2 = to_center.normalized().orthogonal() * GameManager.TOWER_MIN_DISTANCE

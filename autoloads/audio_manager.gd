@@ -16,12 +16,12 @@ func play_music(stream: AudioStream) -> void:
 	music_player.play()
 
 
-## Stop playing music.
+## Stops playing music.
 func stop_music() -> void:
 	music_player.stop()
 	
 
-## Plays a SFX stream. Creates a temporary player an deletes it after playback.
+## Plays a SFX stream. Creates a temporary player and deletes it after playback.
 func play_sfx(stream: AudioStream) -> void:
 	var sfx_player: AudioStreamPlayer =  AudioStreamPlayer.new()
 	sfx_player.stream = stream

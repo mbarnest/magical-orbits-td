@@ -3,6 +3,7 @@ class_name EnemyTransferred extends EnemyState
 
 var target_tower: Tower
 
+
 func enter(msg := {}) -> void:
 	target_tower = msg.target_tower
 	enemy.velocity = msg.velocity
@@ -14,14 +15,9 @@ func enter(msg := {}) -> void:
 		enemy.state_label.text = enemy.state_machine.current_state.name
 		print("Enemy " + enemy.name + " transferred. Enemy velocity = " + str(enemy.velocity))
 
-	# enemy.collision_layer = 0
-	# enemy.collision_mask = 0
 
-#func exit() -> void:
-	#pass
-	
 func physics_update(delta: float) -> void:
-	# If the target tower is destroyed, the enemy cotinues moving until it exits the screen
+	# If the target tower is destroyed, the enemy continues moving until it exits the screen
 	if not is_instance_valid(target_tower):
 		enemy.global_position += enemy.velocity * delta
 		return

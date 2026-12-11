@@ -13,7 +13,6 @@ const COLOR_INVALID: Color = Color(1, 0.2, 0.2, 0.2)
 @onready var range_preview: Sprite2D = $RangePreview
 @onready var tile_size := Vector2(ground.tile_set.tile_size)
 
-#var occupied: Array[Vector2i] = []
 
 func _ready() -> void:
 	hide()
@@ -25,7 +24,7 @@ func _ready() -> void:
 	var radius: float = Tower.LEVELS[1].radius
 	range_preview.scale = Vector2.ONE * (radius / (range_preview.texture.get_width() / 2.0))
 
-	# Create invisible buttons in map to chose the position of the new tower
+	# Creates invisible buttons in map to choose the position of the new tower
 	for x in range(1, FlowField.AREA.end.x - 1):
 		for y in range(FlowField.AREA.position.y, FlowField.AREA.end.y):
 			add_button(Vector2i(x, y))
@@ -60,7 +59,6 @@ func place_tower(cell: Vector2i) -> void:
 	SignalManager.hud_update.emit()
 	AudioManager.play_sfx(SFX_COINS)
 
-	#occupied.append_array([cell, cell + Vector2i.UP])
 	range_preview.hide()
 	SignalManager.towers_changed.emit()
 	SignalManager.build_mode_active.emit(false)

@@ -1,4 +1,4 @@
-## Class FlowField. Creates a FlowFild using Reverse-Dijkstra navigation to help the enemies avoid the towers if posible
+## Class FlowField. Creates a FlowField using Reverse-Dijkstra navigation to help the enemies avoid the towers if posible
 class_name FlowField extends Node2D
 
 ## Navigable map grid size in tile coordinates (columns 0..29, rows 1..14)
@@ -42,7 +42,7 @@ func calculate_influence() -> void:
 		set_tower_weight(tower)
 
 
-## Calculate vectors array using Dijkstra's algorithm
+## Calculates vectors array using Dijkstra's algorithm
 func calculate_vectors() -> void:
 	dist = grid(INF)
 	vectors = grid(Vector2i.ZERO)
@@ -57,7 +57,7 @@ func calculate_vectors() -> void:
 			open.append(Vector2i(goal_x, y))
 
 	while not open.is_empty():
-		# Sorts the array open and takes que cell with the lowest weight
+		# Sorts the array open and takes the cell with the lowest weight
 		open.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return dist[a.x][a.y] < dist[b.x][b.y])
 		var curr: Vector2i = open.pop_front()
 		
@@ -83,7 +83,7 @@ func block_tower_cells(base_cell: Vector2i) -> void:
 			influence[cell.x][cell.y] = INF
 
 
-## Sets de influence decay around the tower
+## Sets the influence decay around the tower
 func set_tower_weight(tower: Tower) -> void:
 	var center: Vector2 = tower.orbit_center.global_position
 	var radius: float = tower.get_range_radius()
@@ -91,11 +91,10 @@ func set_tower_weight(tower: Tower) -> void:
 		for y: int in range(AREA.position.y, AREA.end.y):
 			var dist_px: float = ground.map_to_local(Vector2i(x, y)).distance_to(center)
 			if dist_px <= radius + tile_size:
-			#if dist_px <= radius:
 				influence[x][y] += i_max / (1.0 + attenuation_k * (dist_px / tile_size))
 
 
-## Tells if a tower can be placed in a cell. Retunrs true when is still a valid path for the enemies
+## Tells if a tower can be placed in a cell. Returns true when there is a valid path for the enemies
 func can_place(cell: Vector2i) -> bool:
 	var top: Vector2i = cell + Vector2i.UP
 	if cell.x == 0 or is_blocked(cell) or (AREA.has_point(top) and is_blocked(top)):
@@ -120,7 +119,7 @@ func is_blocked(cell: Vector2i) -> bool:
 	return not AREA.has_point(cell) or is_inf(influence[cell.x][cell.y])
 
 
-## Checks if a path is valid or uses a diagonal trough 2 blocked cells
+## Checks if a path is valid or uses a diagonal through 2 blocked cells
 func can_move(from: Vector2i, to: Vector2i, dir: Vector2i) -> bool:
 	if is_blocked(from) or is_blocked(to):
 		return false
@@ -146,7 +145,7 @@ func grid(val: Variant) -> Array:
 	return g
 
 
-## Returns a vector from actual position to the next cell center
+## Returns a vector from current position to the next cell center
 func get_direction(pos: Vector2) -> Vector2:
 	var raw_cell: Vector2i = ground.local_to_map(pos)
 	if raw_cell.x >= AREA.end.x:

@@ -16,7 +16,7 @@ func exit() -> void:
 	enemy.set_collision_layer_value(GameManager.Layer.FREE_ENEMIES, false)
 
 
-## Uses gravitational and tangential force until the enemy reaches periapsis o exits the tower area.
+## Uses gravitational and tangential force until the enemy reaches periapsis or exits the tower area.
 func physics_update(delta: float) -> void:
 	var vector_to_tower: Vector2 = tower.orbit_center.global_position - enemy.global_position
 	var tower_distance: float = vector_to_tower.length()

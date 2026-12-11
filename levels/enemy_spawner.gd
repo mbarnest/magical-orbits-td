@@ -1,15 +1,13 @@
-## Class EnemySpawner. Spawns the waves in que WaveLoader
+## Class EnemySpawner. Spawns the waves in the WaveLoader
 class_name EnemySpawner extends Marker2D
 
 const SFX_WAVE = preload("res://assets/sfx/Retro_8bit_8bitCoin_010.mp3")
 
 ## Custom wave sequence to create test waves with the inspector. If empty uses the WaveLoader data
 @export var waves: Array[WaveData] = []
-#@export var initial_delay: float = 0.1
 
 @onready var ground: TileMapLayer = $"../Map/Ground"
 @onready var enemies: Node2D = $"../Enemies"
-#@onready var lbl_wave = $"../HUD/PanelContainer/HBoxContainer/LblWave"
 @onready var timer = $Timer
 
 
@@ -18,6 +16,7 @@ func _ready() -> void:
 		waves = WaveLoader.create_waves()
 	
 	start_waves()
+
 
 ## Spawns all the waves and ends the game when the final wave ends
 func start_waves() -> void:
@@ -31,13 +30,9 @@ func start_waves() -> void:
 		
 		for group: SpawnGroup in waves[i].groups:
 			for j: int in group.count:
-				#spawn(group.enemy_scene, waves[i].hp_multiplier)
 				spawn(group.enemy_scene)
 				await wait(group.interval)
 				
-		#if i < waves.size() - 1:
-			#await wait(waves[i].delay_after_wave)
-			
 		# Wait until all the enemies reach the town or are captured
 		while get_tree().get_node_count_in_group("enemies") > 0:
 			await wait(0.2)

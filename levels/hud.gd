@@ -13,7 +13,7 @@ extends Control
 @onready var lbl_people_town = $PanelContainer/HBoxContainer/LblPeopleTown
 
 
-## Avoids update the hud more than once in the same frame
+## Avoids updating the hud more than once in the same frame
 var hud_updated: bool = false
 
 
@@ -49,7 +49,7 @@ func hud_update() -> void:
 	btn_buy_tower.disabled = GameManager.mana < GameManager.TOWER_PRICE
 
 
-## Sets the HUD update at the end of the actual frame
+## Sets the HUD update at the end of the current frame
 func set_hud_updated() -> void:
 	if not hud_updated:
 		hud_updated = true
@@ -58,7 +58,6 @@ func set_hud_updated() -> void:
 
 func _on_enemies_changed(_node: Node) -> void:
 	set_hud_updated()
-	#hud_update.call_deferred()
 
 
 func _on_btn_pause_pressed():
