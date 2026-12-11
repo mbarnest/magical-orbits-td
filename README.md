@@ -27,15 +27,15 @@ https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html#ope
 ## Assets
 
 **Enemies:**
-[Spire – Enemy Pack 1](https://itch.io) by **Foozle** (License: CC0) and [Spire – Enemy Pack 2](https://itch.io) by **Foozle** (License: CC0).
+[Spire – Enemy Pack 1](https://foozlecc.itch.io/spire-enemy-pack-1) by **Foozle** (License: CC0) and [Spire – Enemy Pack 2](https://foozlecc.itch.io/spire-enemy-pack-2) by **Foozle** (License: CC0).
 
 
 **Towers:**
-[Spire – Tower Pack 1](https://itch.io) by **Foozle** (License: CC0).
+[Spire – Tower Pack 1](https://foozlecc.itch.io/spire-tower-pack-1) by **Foozle** (License: CC0).
 
 
 **Map / Tileset:**
-[Spire – Tileset 1](https://itch.io) by **Foozle** (License: CC0).
+[Spire – Tileset 1](https://foozlecc.itch.io/spire-tileset-1) by **Foozle** (License: CC0).
 
 
 **Walls and Bastions:**
