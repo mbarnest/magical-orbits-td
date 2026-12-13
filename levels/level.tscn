@@ -540,6 +540,7 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="BtnBuyTower" type="Button" parent="HUD/PanelContainer/HBoxContainer" unique_id=1285973923]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
