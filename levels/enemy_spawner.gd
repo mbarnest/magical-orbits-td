@@ -2,6 +2,8 @@
 class_name EnemySpawner extends Marker2D
 
 const SFX_WAVE = preload("res://assets/sfx/Retro_8bit_8bitCoin_010.mp3")
+const ENEMY_CHECK_INTERVAL: float = 0.2
+const GAME_OVER_DELAY: float = 2.0
 
 ## Custom wave sequence to create test waves with the inspector. If empty uses the WaveLoader data
 @export var waves: Array[WaveData] = []
@@ -35,9 +37,9 @@ func start_waves() -> void:
 				
 		# Wait until all the enemies reach the town or are captured
 		while get_tree().get_node_count_in_group("enemies") > 0:
-			await wait(0.2)
+			await wait(ENEMY_CHECK_INTERVAL)
 	
-	await wait(2.0)
+	await wait(GAME_OVER_DELAY)
 	GameManager.game_over()
 
 
