@@ -43,7 +43,7 @@ https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html#ope
 
 
 **UI Theme:**
-[UI Kit Sampler: 56 Free Pixel UI Themes](https://csaf.itch.io/ui-kit-sampler-12-free-pixel-ui-themes) by **CSAF** (License: Custom Free / Royalty-Free, no attribution required).
+[Unfurl UI Kit by Core Systems Asset Factory](https://csaf.itch.io/ui-kit-sampler-12-free-pixel-ui-themes) by **CSAF** (License: Custom Free / Royalty-Free, no attribution required).
 
 
 **UI Icons:**
