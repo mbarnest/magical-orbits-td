@@ -40,7 +40,7 @@ https://docs.godotengine.org/en/stable/tutorials/editor/project_manager.html#ope
 
 
 **Walls and Bastions:**
-[Zelda-like tilesets and sprites](https://opengameart.org/content/zelda-like-tilesets-and-sprites) by **ArMM198** (License: CC0).
+[Zelda-like tilesets and sprites](https://opengameart.org/content/zelda-like-tilesets-and-sprites) by **ArMM1998** (License: CC0).
 
 
 **UI Theme:**
