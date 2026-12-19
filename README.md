@@ -1,12 +1,13 @@
 # Magical Orbits TD
 
-Magical Orbits TD is a 2D Tower Defense developed with Godot based on an original mechanic where towers do not shoot at enemies, but instead use them as ammunition following the principles of kinematics and dynamics of classical mechanics.
+Magical Orbits TD is a 2D Tower Defense developed with Godot based on an original mechanic where towers do not shoot at enemies, but instead use them as ammunition following the principles of kinematics and dynamics from classical mechanics.
 
-Magical Orbits TD does not use a predefined path for the enemy waves. Instead, they try to advance along the path that takes them far from the towers using the Dijkstra’s algorithm to create a flow field. At the same time, the towers attract the enemies that enter their action range to make them orbit and launch them back. The simulation consists of attractive force, circular motion, tangential exit vectors, and kinetic energy of impact against other enemies, relative to the mass of the captured enemy.
+Magical Orbits TD does not use a predefined path for the enemy waves. Instead, they try to advance along the path that takes them far from the towers using Dijkstra’s algorithm to create a flow field. At the same time, the towers attract the enemies that enter their action range to make them orbit and launch them back. The simulation consists of attractive force, circular motion, tangential exit vectors, and kinetic energy of impact against other enemies, relative to the mass of the captured enemy.
 
-It is intended to offer the player several modes of tower use, such as launching enemies directly to attack immediately, accumulating mass for more powerful impacts or keep enemies orbiting so they collide with the rest. It will also be possible to upgrade the towers to increase the amount of mass a tower can manage or the speed with which it launches enemies.
+It is intended to offer the player several modes of tower use, such as launching enemies directly to attack immediately, keeping them in orbit to decide when to launch them, or transferring them to another tower. It will also be possible to upgrade the towers to increase the amount of mass a tower can manage or the speed with which it launches enemies.
 
-The game consists of a single level in which consecutive waves of enemies with incremental difficulty must be contained.
+The game consists of a single level where players must resist successive waves of enemies of increasing difficulty.
+
 
 ## Game engine
 
